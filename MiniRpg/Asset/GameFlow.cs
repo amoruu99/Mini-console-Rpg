@@ -4,31 +4,39 @@ using MiniRpg.Entity;
 
 namespace MiniRpg.Asset
 {    
-    internal class GameFlow
+    public class GameFlow
     {        
         bool gameRunning = true;
+        bool isInMenu = true;          
         public void StartGame()
         {
             while (gameRunning)
             {
-                GameTime prolog = new GameTime();
                 MainMenu mainMenu = new MainMenu();
-                World world = new World();
-                var isExit = mainMenu.Menu();
-                if (isExit)
-                {
-                    gameRunning = false;
-                    break;
-                }
-                Console.ReadKey();
-                Console.Clear();
+                GameTime gameTime = new GameTime();                
+                while (isInMenu)
+                {                    
+                    Console.WriteLine("Welcome to Mini RPG Console Game");
+                    Console.ReadKey();
+                    Console.Clear();
+                    mainMenu.Menu();
+                    var isExit = mainMenu.Menu();
+                    if (isExit)
+                    {
+                        gameRunning = false;
+                        break;
+                    }
 
-                
-                Character player = mainMenu.player;
-                Character.ShowStatus(player);
-                Console.ReadKey();
-                
-                prolog.Prolog();
+                    Console.ReadKey();
+                    Console.Clear();
+
+                    Character player = mainMenu.player;
+                    Character.ShowStatus(player);
+                    Console.ReadKey();
+
+                    gameTime.Prolog();
+                    isInMenu = false;
+                }
             }
         }
     }

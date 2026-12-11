@@ -20,5 +20,14 @@ namespace MiniRpg.Asset
             this.Name = name;
             this.Description = description;
         }
+
+        public virtual void Enter()
+        {
+            Console.WriteLine($"You entered {Name}");
+            foreach (var desc in Description)
+            {
+                Console.WriteLine(Description);
+            }
+        }
     }
 }
