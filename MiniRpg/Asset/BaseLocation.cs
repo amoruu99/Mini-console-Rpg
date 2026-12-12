@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MiniRpg.Entity;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
@@ -21,7 +22,7 @@ namespace MiniRpg.Asset
             this.Description = description;
         }
 
-        public virtual void Enter()
+        public virtual void Enter(Character player)
         {
             Console.WriteLine($"You entered {Name}");
             foreach (var desc in Description)

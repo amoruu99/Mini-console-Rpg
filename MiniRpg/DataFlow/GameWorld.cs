@@ -1,9 +1,10 @@
+using MiniRpg.Asset;
+using MiniRpg.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Threading.Tasks;
-using MiniRpg.Entity;
-using MiniRpg.Asset;
 
 namespace MiniRpg.DataFlow
 {
@@ -46,14 +47,14 @@ namespace MiniRpg.DataFlow
             _subAreas = subAreas;
         }
 
-        public override void Enter()
+        public override void Enter(Character player)
         {
             bool inTown = true;
             while (inTown)
             {
                 Console.Clear();
                 foreach (var line in Description)
-                    Console.WriteLine(line);
+                Console.WriteLine(line);
                 Thread.Sleep(250);
                 Console.ReadKey();
 
@@ -70,21 +71,70 @@ namespace MiniRpg.DataFlow
                 }
                 else if (_subAreas.TryGetValue(choice, out BaseLocation? selectedArea))
                 {
-                    selectedArea.Enter();
+                    selectedArea.Enter(player);
                 }
             }
         }
     }
     internal class Guild : BaseLocation
     {
+
         public Guild(string name, string[] desc)
             : base(name, desc)
         {
         }
         bool isInGuild = true;
-        public override void Enter()
+        public override void Enter(Character player)
         {
             while (isInGuild)
+            {
+                foreach (var line in Description)
+                    Console.WriteLine(line);
+
+                
+                Console.WriteLine("[Points of Interest]");
+                Console.WriteLine("[1] Information Desk");
+                Console.WriteLine("[2] Quest Board");
+                Console.WriteLine("[3] Back to Town");
+                Console.WriteLine("Where you wanna go?");
+
+                string choice = Console.ReadLine()?.Trim() ?? "";
+                switch (choice)
+                {
+                    case "1":
+                        // logic for information desk
+                        Console.WriteLine("this is just a simple RPG\nPress any key to continue...");
+                        Console.ReadKey();
+                        break;
+                    case "2":
+                        // logic for quest board
+                        Console.WriteLine("this is just a simple RPG\nPress any key to continue...");
+                        Console.ReadKey();
+                        break;
+                    case "3":
+                        // exit guild
+                        isInGuild = false;
+                        break;
+                    default:
+                        Console.WriteLine("Sorry, it is Officer only");
+                        Console.ReadKey();
+                        break;
+                }
+            }
+        }
+
+    }
+
+    internal class Inn : BaseLocation
+    {
+        public Inn(string name, string[] desc)
+            : base(name, desc)
+        {
+        }
+        bool isInInn = true;
+        public override void Enter(Character player)
+        {
+            while (isInInn)
             {
                 foreach (var line in Description)
                     Console.WriteLine(line);
@@ -101,13 +151,18 @@ namespace MiniRpg.DataFlow
                 {
                     case "1":
                         // logic for information desk
+                        Console.WriteLine("this is just a simple RPG");
                         break;
                     case "2":
                         // logic for quest board
+                        Console.WriteLine("this is just a simple RPG");
                         break;
                     case "3":
                         // exit guild
-                        isInGuild = false;
+                        isInInn = false;
+                        break;
+                    default:
+                        Console.WriteLine("Sorry, it is Officer only");
                         break;
                 }
             }
@@ -115,118 +170,148 @@ namespace MiniRpg.DataFlow
 
     }
 
-
-    internal class Blacksmith : BaseLocation
+    internal class WestPointGate : BaseLocation
     {
-        private string[] locations = { "Repair/Upgrade", "Craft", "Trade Weapon", "Back to Town" };
-        public string[] Location { get { return locations; } }
-        public Blacksmith(string name, string[] desc, string[] location)
-        : base(name, desc)
-        {
-            this.locations = location;
-        }
-        public void BlackSmith()
-        {
-            string name = "Blacksmith";
-
-            string[] locations =
-                {
-        "[Points of Interest]",
-        "[1] Repair/Upgrade Equipment",
-        "[2] Craft Weapons",
-        "[3] Buy/Sell Equipment",
-        "[4] Back to Town"
-        };
-        }
-    }
-
-    internal class Inn : BaseLocation
-    {
-        private string[] locations = { "Front Desk", "Dining", "Back to Town" };
-        public string[] Location { get { return locations; } }
-        public Inn(string name, string[] desc, string[] location)
+        public WestPointGate(string name, string[] desc)
             : base(name, desc)
         {
-            this.locations = location;
         }
 
-        public void QuietInn()
+        bool isAtGate = true;
+        public override void Enter(Character player)
         {
-            string name = "Quiet Inn";
-            string[] locations =
-                {
-        "[Points of Interest]",
-        "[1] Front Desk (Rest / Save Game)",
-        "[2] Dining Area (Eat / Buffs)",
-        "[3] Back to Town"
-        };
-        }
-    }
-
-    internal class WestGate : BaseLocation
-    {
-        private string[] locations = { "Whishpering Woods Forest", "The Ashen Thicket", "The Sunken Crypt - Floor 1" };
-        public string[] Location { get { return locations; } }
-        public WestGate(string name, string[] desc, string[] location)
-            : base(name, desc)
-        {
-            this.locations = location;
-        }
-        public void WestPointGate()
-        {
-            string name = "West Point Gate";
-            string[] locations =
-                {
-        "[Points of Interest]",
-        "[1] Whishpering Woods Forest (Beginner Area)",
-        "[2] The Ashen Thicket (Intermediate Area)",
-        "[3] The Sunken Crypt - Floor 1 (Dungeon Area)",
-        "[4] The Obsidian Hollow - Depths (Advanced Area)",
-        "[5] Back to Town"
-        };
-        }
-        internal class World : BaseLocation
-        {
-            private readonly Dictionary<string, BaseLocation> _areas;
-            public World(string name, string[] desc, Dictionary<string, BaseLocation> areas)
-                : base(name, desc)
+            while (isAtGate)
             {
-                _areas = areas;
+                foreach (var line in Description)
+                    Console.WriteLine(line);
+
+
+                Console.WriteLine("[Points of Interest]");
+                Console.WriteLine("[1] Information Desk");
+                Console.WriteLine("[2] Quest Board");
+                Console.WriteLine("[3] Back to Town");
+                Console.WriteLine("Where you wanna go?");
+
+                string choice = Console.ReadLine()?.Trim() ?? "";
+                switch (choice)
+                {
+                    default:
+                        Console.WriteLine("Sorry, it is Officer only");
+                        break;
+                }
             }
+        }
+        
+    }
 
-            public override void Enter()
+    internal class World : BaseLocation
+    {
+        private readonly Dictionary<string, BaseLocation> _areas;
+        public World(string name, string[] desc, Dictionary<string, BaseLocation> areas)
+            : base(name, desc)
+        {
+            _areas = areas;
+        }
+
+        public override void Enter(Character player)
+        {
+            bool isInWorld = true;
+            while (isInWorld)
             {
-                bool exploring = true;
-                while (exploring)
+                Console.Clear();
+                foreach (var line in Description)
+                Console.WriteLine(line);
+                Console.ReadKey();
+
+                Console.WriteLine("[Available Locations]");
+                foreach (var area in _areas)
                 {
-                    Console.Clear();
-                    foreach (var line in Description)
-                        Console.WriteLine(line);
-                    Console.ReadKey();
+                    Console.WriteLine($"[{area.Key}] {area.Value.Name}");
+                }
+                Console.WriteLine("[0] Return to West Point Gate");
 
-                    Console.WriteLine("[Available Locations]");
-                    foreach (var area in _areas)
-                    {
-                        Console.WriteLine($"[{area.Key}] {area.Value.Name}");
-                    }
-                    Console.WriteLine("[0] Return to Town");
+                Console.WriteLine("Where would you like to go?");
+                string choice = Console.ReadLine()?.Trim() ?? "";
+                if (choice == "0")
+                {
+                    isInWorld = false;
 
-                    Console.WriteLine("Where would you like to go?");
-                    string choice = Console.ReadLine()?.Trim() ?? "";
-                    if (choice == "0")
-                    {
-                        exploring = false;
+                }
+                else if (_areas.TryGetValue(choice, out BaseLocation? selectedArea))
+                {
+                    selectedArea.Enter(player); // Masuk ke area yang dipilih pemain
+                }
+            }
+        }
+    }
 
-                    }
-                    else if (_areas.TryGetValue(choice, out BaseLocation? selectedArea))
-                    {
-                        selectedArea.Enter(); // Masuk ke area yang dipilih pemain
-                    }
+    internal class CombatZone : BaseLocation
+    {
+
+        public CombatZone(string name, string[] desc)
+            :base(name, desc)
+        {
+
+        }
+
+        bool isInCombatZone = true;
+        public override void Enter(Character player)
+        {
+            int encounter = new Random().Next();
+            bool lookAround = true;            
+            
+            while(isInCombatZone)
+            {
+                foreach (var line in Description)
+                    Console.WriteLine(line);
+                Console.WriteLine("[Actions]");
+                Console.WriteLine("[1] Look Around");
+                Console.WriteLine("[2] Return to West Point Gate");
+
+                string choice = Console.ReadLine()?.Trim() ?? "";
+                switch (choice)
+                {
+                    case "1":
+                        string[] loadings = { "Exploring", 
+                        "Looking behind the tree", 
+                        "listening to surrounding sounds", 
+                        "searcing the area"};
+
+                        while (lookAround)
+                        {
+                            if (Console.ReadKey().Key == ConsoleKey.Escape)
+                            {
+                                lookAround = false;
+                            }
+                            foreach (var loading in loadings)
+                            {
+                                Console.Write(loading);
+                                Thread.Sleep(1000);
+                                Console.Write("\r" + new string(' ', loading.Length) + "\r");
+                            }
+                            if (encounter % 2 == 0)
+                            {
+                                Console.Clear();
+                                BattleManager battle = new BattleManager(player);
+                                battle.Encounter();
+                                continue;
+                            }
+                        }
+                        Console.ReadKey();
+                        break;
+                    case "2":
+                        // exit combat zone
+                        isInCombatZone = false;
+                        break;
+                    default:
+                        Console.WriteLine("Invalid choice. Please try again.");
+                        break;
                 }
             }
         }
     }
 }
+
 
 
 /*public void ForestEnterance()

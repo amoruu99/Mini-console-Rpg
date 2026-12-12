@@ -5,21 +5,21 @@ namespace MiniRpg.DataFlow
 {
     internal class BattleManager
     {
-        public BattleManager(Character player)
+        internal BattleManager(Character player)
         {
             this.player = player;
         }
 
         internal Character player;         
         internal Monster monster = Monster.CreateMonster();        
-        internal void Encounter()
+        public void Encounter()
         {
 
             Console.WriteLine("A {0} has appeared!", monster.Name);
             Console.WriteLine($"Entering the Battle");
             Console.WriteLine("Do you want to fight? (Y/N)");
-            string input = Console.ReadLine();
-            if (input.ToUpper() == "Y")
+            string input = Console.ReadLine()?.Trim().ToUpper() ?? "";
+            if (input == "Y")
             {                
                 BattleStart();
             }

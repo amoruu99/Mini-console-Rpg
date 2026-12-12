@@ -22,7 +22,7 @@ namespace MiniRpg.Entity
         internal static Monster CreateMonster()
         {
             Random random = new Random();
-            var monsterType = random.Next(1, 3);
+            var monsterType = random.Next(1, 3);            
             switch (monsterType)
             {
                 case 1:
@@ -52,7 +52,7 @@ namespace MiniRpg.Entity
             public Goblin(string name, int damage, int maxHp, int currentHp, int maxMana, int currentMana, Random random, int maxDefense)
                 : base(name, damage, maxHp, currentHp, maxMana, currentMana, random, maxDefense)
             {
-                              
+                     
             }
             public Monster StatusGoblin()
             {

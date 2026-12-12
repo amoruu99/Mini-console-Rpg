@@ -9,20 +9,19 @@ using MiniRpg.Asset;
 namespace MiniRpg.Entity
 {
     internal class Character : Entity
-    {        
-        private string[] skills;        
-        private string myJob;        
+    {
+        private string[] _skills;        
+        private string _myJob;
 
         
-        public string Job { get { return myJob; } }        
-        public string[] Skill { get { return skills;} }
-
+        public string Job { get { return _myJob; } }        
+        public string[] Skill { get { return _skills;} }
         public Character(string name, int damage, int maxHp, int currentHp, int maxMana, int currentMana, Random random, int maxDefense
             , string job, string[] skills)
             : base(name, damage, maxHp, currentHp, maxMana, currentMana, random, maxDefense)
         {            
-            this.skills = skills;            
-            this.myJob = job;            
+            _skills = skills;            
+            _myJob = job;            
         }
         public static void ShowStatus(Character player)    
         {

@@ -12,31 +12,31 @@ namespace MiniRpg.Asset
         {
             while (gameRunning)
             {
+                Console.WriteLine("Welcome to Mini RPG Console Game");
+                Console.ReadKey();
+                Console.Clear();
                 MainMenu mainMenu = new MainMenu();
                 GameTime gameTime = new GameTime();                
                 while (isInMenu)
                 {                    
-                    Console.WriteLine("Welcome to Mini RPG Console Game");
-                    Console.ReadKey();
-                    Console.Clear();
-                    mainMenu.Menu();
-                    var isExit = mainMenu.Menu();
+                    bool isExit = mainMenu.Menu();
                     if (isExit)
                     {
                         gameRunning = false;
                         break;
                     }
 
-                    Console.ReadKey();
-                    Console.Clear();
+                    if (mainMenu.player is null)
+                    {
+                        continue;
+                    }
 
                     Character player = mainMenu.player;
                     Character.ShowStatus(player);
-                    Console.ReadKey();
-
-                    gameTime.Prolog();
                     isInMenu = false;
                 }
+                gameTime.Prolog();
+                
             }
         }
     }

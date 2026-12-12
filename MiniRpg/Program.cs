@@ -10,10 +10,25 @@ public class Program
 {    
     public static void Main()
     {
-        /*GameFlow gameFlow = new GameFlow();
-        gameFlow.StartGame();*/
-        Town town = WorldBuilder.GetTownOfLumina();
-        town.Enter();
+        Random random = new Random();
+        int rnd = random.Next();
+        Console.WriteLine(rnd);
+        /*while (true)
+        {
+            string[] loadings = { "Exploring",
+                        "Looking behind the tree",
+                        "listening to surrounding sounds",
+                        "searcing the area"};
+            foreach (var loading in loadings)
+            {
+                Console.Write(loading);
+                Thread.Sleep(1000);
+                Console.Write("\r" + new string (' ', loading.Length) + "\r");
+
+            }
+        }*/
+        
+
     }
 }
 
