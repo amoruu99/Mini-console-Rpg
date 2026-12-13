@@ -5,38 +5,30 @@ using MiniRpg.Entity;
 namespace MiniRpg.Asset
 {    
     public class GameFlow
-    {        
-        bool gameRunning = true;
-        bool isInMenu = true;          
+    {
         public void StartGame()
         {
+            bool gameRunning = true;            
             while (gameRunning)
             {
                 Console.WriteLine("Welcome to Mini RPG Console Game");
                 Console.ReadKey();
                 Console.Clear();
                 MainMenu mainMenu = new MainMenu();
-                GameTime gameTime = new GameTime();                
-                while (isInMenu)
-                {                    
-                    bool isExit = mainMenu.Menu();
-                    if (isExit)
-                    {
-                        gameRunning = false;
-                        break;
-                    }
-
-                    if (mainMenu.player is null)
-                    {
-                        continue;
-                    }
-
-                    Character player = mainMenu.player;
-                    Character.ShowStatus(player);
-                    isInMenu = false;
-                }
-                gameTime.Prolog();
+                GameTime gameTime = new GameTime();
                 
+                bool isExit = mainMenu.Menu();
+                if (isExit)
+                {
+                    gameRunning = false;
+                    break;
+                }       
+                Console.Clear();
+                Character player = mainMenu.player;
+                Character.ShowStatus(player);
+                /*gameTime.Prolog();*/
+                Town town = WorldBuilder.GetTownOfLumina();
+                town.Enter(player);
             }
         }
     }

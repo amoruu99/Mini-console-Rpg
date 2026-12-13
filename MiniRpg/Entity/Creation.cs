@@ -41,8 +41,8 @@ namespace MiniRpg.Entity
             {
                 Console.WriteLine($"and you are a?");
                 Console.WriteLine($"1. {jobs[0]}, using High Defense dan durability. Lacks of mana");
-                Console.WriteLine($"2. {jobs[1]} High magical power usage, bigger mana but Low at defense and Health");
-                Console.WriteLine($"3. {jobs[2]} Combination high Damage and defense");
+                Console.WriteLine($"2. {jobs[1]}, High magical power usage, bigger mana but Low at defense and Health");
+                Console.WriteLine($"3. {jobs[2]}, Combination high Damage and defense");
 
                 jobSelection = Console.ReadLine();
                 if(jobSelection != null)

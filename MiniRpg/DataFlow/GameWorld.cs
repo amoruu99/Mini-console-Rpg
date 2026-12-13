@@ -8,38 +8,10 @@ using System.Threading.Tasks;
 
 namespace MiniRpg.DataFlow
 {
-    internal class GameTime // generate Game Time and World time
-    {
-        public void Prolog()
-        {
-            string[] prologLines =
-            {
-                "You wake up beneath a strange sky, with no memory of how you arrived.",
-                "The world around you is unfamiliar. Even the air feels different.",
-                "You soon realize that this is not the world you once knew.",
-                "You have no answers, no allies, and no way back home.",
-                "But a nearby town offers one thing you desperately need: a chance to start over.",
-                "You decide to become an adventurer. Perhaps, " +
-                "somewhere along the way, you will discover who you truly are.",
-                "You take a deep breath, and walk towards the closeby town",
-                "You enter the Town of Lumina"
-            };
 
-            foreach (string lines in prologLines)
-            {
-                foreach (char c in lines)
-                {
-                    Console.Write(c);
-                    Thread.Sleep(50);
-                }
-                Console.WriteLine();
-                Console.ReadKey();
-                Thread.Sleep(1500);
-            }
-        }
-    }
     internal class Town : BaseLocation // class Town inherits from BaseLocation.
     {
+        // logic for town
         private readonly Dictionary<string, BaseLocation> _subAreas;
         public Town(string name, string[] desc, Dictionary<string, BaseLocation> subAreas)
             : base(name, desc)
@@ -54,9 +26,11 @@ namespace MiniRpg.DataFlow
             {
                 Console.Clear();
                 foreach (var line in Description)
-                Console.WriteLine(line);
-                Thread.Sleep(250);
-                Console.ReadKey();
+                {
+                    Console.WriteLine(line);
+                    Thread.Sleep(250);
+                    Console.ReadKey();
+                }              
 
                 Console.WriteLine("[Available Locations]");
                 foreach (var entry in _subAreas)
@@ -78,7 +52,7 @@ namespace MiniRpg.DataFlow
     }
     internal class Guild : BaseLocation
     {
-
+        // logic for Guild inside the town
         public Guild(string name, string[] desc)
             : base(name, desc)
         {
@@ -127,6 +101,7 @@ namespace MiniRpg.DataFlow
 
     internal class Inn : BaseLocation
     {
+        // logic for Inn inside the town
         public Inn(string name, string[] desc)
             : base(name, desc)
         {
@@ -172,6 +147,7 @@ namespace MiniRpg.DataFlow
 
     internal class WestPointGate : BaseLocation
     {
+        // logic for West Point Gate
         public WestPointGate(string name, string[] desc)
             : base(name, desc)
         {
@@ -187,16 +163,29 @@ namespace MiniRpg.DataFlow
 
 
                 Console.WriteLine("[Points of Interest]");
-                Console.WriteLine("[1] Information Desk");
-                Console.WriteLine("[2] Quest Board");
+                Console.WriteLine("[1] Forest Enterance");
+                Console.WriteLine("[2] More will be updated");
                 Console.WriteLine("[3] Back to Town");
                 Console.WriteLine("Where you wanna go?");
 
                 string choice = Console.ReadLine()?.Trim() ?? "";
                 switch (choice)
                 {
+                    case "1":
+                        //logic for forest enterance
+                        BaseLocation forest = DungeonBuilder.ForestEnterance();
+                        forest.Enter(player);
+                        break;
+                    case "2":
+                        // logic for another area (not implemented yet)
+                        Console.WriteLine("This area is under maintenance");
+                        break;
+                    case "3":
+                        // exit gate
+                        isAtGate = false;
+                        break;
                     default:
-                        Console.WriteLine("Sorry, it is Officer only");
+                        Console.WriteLine("Sorry, High level players only");
                         break;
                 }
             }
@@ -206,6 +195,7 @@ namespace MiniRpg.DataFlow
 
     internal class World : BaseLocation
     {
+        // logic for world area
         private readonly Dictionary<string, BaseLocation> _areas;
         public World(string name, string[] desc, Dictionary<string, BaseLocation> areas)
             : base(name, desc)
@@ -220,8 +210,7 @@ namespace MiniRpg.DataFlow
             {
                 Console.Clear();
                 foreach (var line in Description)
-                Console.WriteLine(line);
-                Console.ReadKey();
+                Console.WriteLine(line);                
 
                 Console.WriteLine("[Available Locations]");
                 foreach (var area in _areas)
@@ -247,11 +236,11 @@ namespace MiniRpg.DataFlow
 
     internal class CombatZone : BaseLocation
     {
-
+        // Logic for Combat zone
+        // where players can fight for materials, herbs, or other resources for the future.
         public CombatZone(string name, string[] desc)
             :base(name, desc)
         {
-
         }
 
         bool isInCombatZone = true;
@@ -279,15 +268,11 @@ namespace MiniRpg.DataFlow
 
                         while (lookAround)
                         {
-                            if (Console.ReadKey().Key == ConsoleKey.Escape)
-                            {
-                                lookAround = false;
-                            }
                             foreach (var loading in loadings)
                             {
                                 Console.Write(loading);
                                 Thread.Sleep(1000);
-                                Console.Write("\r" + new string(' ', loading.Length) + "\r");
+                                Console.Write("\r" + new string(' ', loading.Length) + "\r");                                
                             }
                             if (encounter % 2 == 0)
                             {
@@ -296,12 +281,79 @@ namespace MiniRpg.DataFlow
                                 battle.Encounter();
                                 continue;
                             }
+                            if (Console.ReadKey().Key == ConsoleKey.Escape)
+                            {
+                                lookAround = false;
+                            }
+                        }
+                        break;
+                    case "2":
+                        // exit combat zone
+                        isInCombatZone = false;
+                        break;
+                    default:
+                        Console.WriteLine("Invalid choice. Please try again.");
+                        break;
+                }
+
+            }
+        }
+    }
+    
+    internal class ExplorationZone : BaseLocation
+    // Logic for exploration zone
+    // where players can gather materials, herbs, or other resources for the future.
+    {
+        public ExplorationZone(string name, string[] desc)
+            : base(name, desc)
+        {
+        }
+        bool isInExplorationZone = true;
+        public override void Enter(Character player)
+        {
+            int encounter = new Random().Next();
+            bool lookAround = true;
+
+            while (isInExplorationZone)
+            {
+                foreach (var line in Description)
+                    Console.WriteLine(line);
+                Console.WriteLine("[Actions]");
+                Console.WriteLine("[1] Look Around");
+                Console.WriteLine("[2] Return to West Point Gate");
+
+                string choice = Console.ReadLine()?.Trim() ?? "";
+                switch (choice)
+                {
+                    case "1":
+                        string[] loadings = { "Exploring",
+                        "Scanning area",
+                        "Opening bushes",
+                        "Digging a herb"};
+
+                        while (lookAround)
+                        {
+                            if (Console.ReadKey().Key == ConsoleKey.Escape)
+                            {
+                                lookAround = false;
+                                foreach (var loading in loadings)
+                                {
+                                    Console.Write(loading);
+                                    Thread.Sleep(1000);
+                                    Console.Write("\r" + new string(' ', loading.Length) + "\r");
+                                }
+                                if (encounter % 2 == 0)
+                                {
+                                    // Logic finding materials or herbs
+                                    continue;
+                                }
+                            }                            
                         }
                         Console.ReadKey();
                         break;
                     case "2":
                         // exit combat zone
-                        isInCombatZone = false;
+                        isInExplorationZone = false;
                         break;
                     default:
                         Console.WriteLine("Invalid choice. Please try again.");

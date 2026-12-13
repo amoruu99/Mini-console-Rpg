@@ -46,16 +46,11 @@ namespace MiniRpg.Asset
             "Small tracks in the mud suggest that weak monsters, like slimes and",
             "stray goblins, roam this area. It is a good place for a rookie to train.",
             "",
-            "[ Actions ]",
-            "[1] Search for weak monsters (Fight)",
-            "[2] Forage for herbs (Gather)",
-            "[3] Return to Lumina"
             },
             new Dictionary<string, BaseLocation>
             {
                 {"1", new CombatZone("Search for monsters", new [] {"Fight"}) },
-                /*{ },
-                { }*/
+                {"2", new ExplorationZone("Forage and Gather Material", new[] {"Gather"}) }                
             });
         }
     }

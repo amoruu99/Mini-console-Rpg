@@ -5,7 +5,7 @@ namespace MiniRpg.Asset
 {
     public class MainMenu
     {
-        internal Character? player;
+        internal Character player;
 
         public bool Menu()
         {            

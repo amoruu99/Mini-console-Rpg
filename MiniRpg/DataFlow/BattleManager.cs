@@ -11,7 +11,7 @@ namespace MiniRpg.DataFlow
         }
 
         internal Character player;         
-        internal Monster monster = Monster.CreateMonster();        
+        internal Monster monster = Monster.CreateMonster();
         public void Encounter()
         {
 
@@ -33,28 +33,35 @@ namespace MiniRpg.DataFlow
                 } 
                 else
                 {
-                    Console.WriteLine("Flee success. going back to Town");
+                    Console.WriteLine("Flee success. continuing...");
                 }
                 
             }
         }
         internal void BattleStart()
         {
-            while (player.CurrentHp > 0 && monster.CurrentHp > 0)
+            bool isDead = false;
+            while (isDead != true)
             {
                 Console.Clear();
                 Character.ShowStatus(player);
                 PlayerTurn();
+                if (isFlee() == true)
+                {
+                    Console.WriteLine("You successfully escaped the battle!");
+                    isDead = true;
+                }
                 if (monster.CurrentHp <= 0)
                 {
-                    Console.WriteLine("You Win!");                    
-                    break;
+                    Console.WriteLine("You Win!");
+                    isDead = true;
+                    
                 }                
                 MonsterTurn();
                 if (player.CurrentHp <= 0)
                 {
                     Console.WriteLine("You Lose!");
-                    break;
+                    isDead = true;
                 }
             }
         }
@@ -102,26 +109,10 @@ namespace MiniRpg.DataFlow
             Attack(monster, player);
             Console.ReadKey();
         }
-      
-        /*internal void CheckBattleState()
-        {
-            bool isDead = false;
-            while (isDead != true)
-            {
-                if (player.CurrentHp <= 0)
-                {
-                    Console.WriteLine($"{player.Name} is dead. Game Over!");
-                    isDead = true;
-                }
-                if (monster.CurrentHp <= 0)
-                {
-                    Console.WriteLine($"{monster.Name} has been defeated. You Win!");
-                    isDead = true;
-                }
-            }            
-        }*/
+
         internal void BattleMenu()
         {
+            
             bool hasAttacked = false;
             while (hasAttacked != true)
             {                
@@ -147,8 +138,15 @@ namespace MiniRpg.DataFlow
                         break;
 
                     case "4":
+                        if (isFlee() == true)
+                        {
+                            hasAttacked = true;
+                        }
+                        else
+                        {
+                            Console.WriteLine("failed to escape!");                            
+                        }
                         break;
-
                     default:
                         Console.WriteLine("Skipped 1 Turn");
                         hasAttacked = true;
@@ -156,12 +154,27 @@ namespace MiniRpg.DataFlow
                 }
             }
         }
+
+        internal bool isFlee()
+        {
+            Random rng = new Random();
+            int fleeChance = rng.Next(1, 100);
+            if (fleeChance <= 50)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
         internal int Critical(int damage)
         {
             int criticalDamage = damage * 2;
             return criticalDamage;
         }
-    }    
+    }
 }
 
 /*
