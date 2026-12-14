@@ -150,7 +150,7 @@ namespace MiniRpg.DataFlow
         // logic for West Point Gate
         public WestPointGate(string name, string[] desc)
             : base(name, desc)
-        {
+        {            
         }
 
         bool isAtGate = true;
@@ -163,9 +163,11 @@ namespace MiniRpg.DataFlow
 
 
                 Console.WriteLine("[Points of Interest]");
-                Console.WriteLine("[1] Forest Enterance");
-                Console.WriteLine("[2] More will be updated");
-                Console.WriteLine("[3] Back to Town");
+                Console.WriteLine("[1] Whishpering Woods Forest");
+                Console.WriteLine("[2] The Ashen Thicket");
+                Console.WriteLine("[3] The Sunken Crypt - Floor 1");
+                Console.WriteLine("[4] The Obsidian Hollow - Depths");
+                Console.WriteLine("[5] Back to Town");
                 Console.WriteLine("Where you wanna go?");
 
                 string choice = Console.ReadLine()?.Trim() ?? "";
@@ -173,14 +175,22 @@ namespace MiniRpg.DataFlow
                 {
                     case "1":
                         //logic for forest enterance
-                        BaseLocation forest = DungeonBuilder.ForestEnterance();
+                        BaseLocation forest = DungeonBuilder.WhisperingWoods();
                         forest.Enter(player);
                         break;
                     case "2":
-                        // logic for another area (not implemented yet)
-                        Console.WriteLine("This area is under maintenance");
+                        BaseLocation ashen = DungeonBuilder.AshenThicket();
+                        ashen.Enter(player);
                         break;
                     case "3":
+                        BaseLocation sunken = DungeonBuilder.SunkenCrypt();
+                        sunken.Enter(player);
+                        break;
+                    case "4":
+                        BaseLocation hollow = DungeonBuilder.ObsidianHollow();
+                        hollow.Enter(player);
+                        break;
+                    case "5":
                         // exit gate
                         isAtGate = false;
                         break;
@@ -197,10 +207,13 @@ namespace MiniRpg.DataFlow
     {
         // logic for world area
         private readonly Dictionary<string, BaseLocation> _areas;
-        public World(string name, string[] desc, Dictionary<string, BaseLocation> areas)
+        private readonly Dictionary<string, Monster> _enemies;
+        public World(string name, string[] desc, Dictionary<string, BaseLocation> areas, Dictionary<string, 
+            Monster> enemies)
             : base(name, desc)
         {
             _areas = areas;
+            _enemies = enemies;
         }
 
         public override void Enter(Character player)
@@ -241,6 +254,7 @@ namespace MiniRpg.DataFlow
         public CombatZone(string name, string[] desc)
             :base(name, desc)
         {
+            
         }
 
         bool isInCombatZone = true;
@@ -272,7 +286,7 @@ namespace MiniRpg.DataFlow
                             {
                                 Console.Write(loading);
                                 Thread.Sleep(1000);
-                                Console.Write("\r" + new string(' ', loading.Length) + "\r");                                
+                                Console.Write("\r" + new string(' ', loading.Length) + "\r");
                             }
                             if (encounter % 2 == 0)
                             {
@@ -280,10 +294,6 @@ namespace MiniRpg.DataFlow
                                 BattleManager battle = new BattleManager(player);
                                 battle.Encounter();
                                 continue;
-                            }
-                            if (Console.ReadKey().Key == ConsoleKey.Escape)
-                            {
-                                lookAround = false;
                             }
                         }
                         break;

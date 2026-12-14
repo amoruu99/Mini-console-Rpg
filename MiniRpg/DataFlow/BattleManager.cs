@@ -16,7 +16,7 @@ namespace MiniRpg.DataFlow
         {
 
             Console.WriteLine("A {0} has appeared!", monster.Name);
-            Console.WriteLine($"Entering the Battle");
+            Console.WriteLine("Entering the Battle");
             Console.WriteLine("Do you want to fight? (Y/N)");
             string input = Console.ReadLine()?.Trim().ToUpper() ?? "";
             if (input == "Y")
@@ -50,6 +50,10 @@ namespace MiniRpg.DataFlow
                 {
                     Console.WriteLine("You successfully escaped the battle!");
                     isDead = true;
+                }
+                else
+                {
+                    Console.WriteLine("You failed to escaped the battle!");
                 }
                 if (monster.CurrentHp <= 0)
                 {
@@ -138,15 +142,9 @@ namespace MiniRpg.DataFlow
                         break;
 
                     case "4":
-                        if (isFlee() == true)
-                        {
-                            hasAttacked = true;
-                        }
-                        else
-                        {
-                            Console.WriteLine("failed to escape!");                            
-                        }
+                        isFlee();
                         break;
+
                     default:
                         Console.WriteLine("Skipped 1 Turn");
                         hasAttacked = true;

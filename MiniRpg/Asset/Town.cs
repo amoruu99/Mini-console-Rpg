@@ -33,7 +33,7 @@ namespace MiniRpg.Asset
 
     internal static class DungeonBuilder
     {
-        public static BaseLocation ForestEnterance()
+        public static BaseLocation WhisperingWoods()
         {
             return new World(
             "Whishpering Woods Forest",
@@ -49,9 +49,74 @@ namespace MiniRpg.Asset
             },
             new Dictionary<string, BaseLocation>
             {
-                {"1", new CombatZone("Search for monsters", new [] {"Fight"}) },
-                {"2", new ExplorationZone("Forage and Gather Material", new[] {"Gather"}) }                
-            });
+                {"1", new CombatZone("Search for monsters", new[] {"Fight"}) },
+                {"2", new ExplorationZone("Forage and Gather Material", new[] {"Gather"}) }
+            },
+            new Dictionary<string, Monster>()
+            
+
+            );
+        }
+
+        public static BaseLocation AshenThicket()
+        {
+            return new World(
+                "The Ashen Thicket",
+                new[] {
+                "[ Area: The Ashen Thicket ]",
+                "",
+                "The air here is thick and smells of burnt wood. The trees are dead,",
+                "their twisted branches reaching out like skeletal hands.",
+                "",
+                "Gray ash falls from the sky like snow. You can hear the low, deep growls",
+                "of shadow wolves circling in the mist. You should not let your guard down.",},
+                new Dictionary<string, BaseLocation>
+                {
+                    {"1", new CombatZone("Hunt the shadow wolves", new [] {"Fight"}) },
+                    {"2", new ExplorationZone("Search the ruined campsite", new[] {"Gather"}) }
+                },
+                new Dictionary<string, Monster>
+                {
+                    {"1",  },
+                });
+        }
+
+        public static BaseLocation SunkenCrypt()
+        {
+            return new World(
+                "The Sunken Crypt - Floor 1",
+                new[] {
+                "[ Area: The Sunken Crypt - Floor 1 ]",
+                "",
+                "The heavy stone doors slide shut behind you. The air is cold, damp,",
+                "and smells of ancient decay. Water drips slowly from the ceiling.",
+                "",
+                "Torches flicker with pale blue fire along the walls, revealing the",
+                "shuffling shadows of the undead waking up from their slumber."},
+                new Dictionary<string, BaseLocation>
+                {
+                    {"1", new CombatZone("Advance into the darkness", new [] {"Fight"}) },
+                    {"2", new ExplorationZone("Inspect the strange altar", new[] {"Gather"}) }
+                });
+        }
+
+        public static BaseLocation ObsidianHollow()
+        {
+            return new World(
+                "The Obsidian Hollow - Depths",
+                new[] {
+                "[ Area: The Obsidian Hollow - Depths ]",
+                "",
+                "The walls of this deep cavern are made of jagged, black glass.",
+                "Pulsing red magic flows through the cracks in the stone like blood.",
+                "",
+                "This place is unnatural. The corrupted crystal golems that guard this",
+                "area will crush anyone who is unprepared. Tread very carefully."},
+                new Dictionary<string, BaseLocation>
+                {
+                    {"1", new CombatZone("Challenge the Crystal Golem", new [] {"Boss Fight"}) },
+                    {"2", new ExplorationZone("Mine for rare magical shards", new[] {"Gather"}) }
+                });
         }
     }
 }
